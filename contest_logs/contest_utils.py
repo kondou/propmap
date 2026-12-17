@@ -120,6 +120,20 @@ CONTEST_CFG = {
         "first_year":   2017,
         "region_split": "wae_eu",
     },
+    # 9A DX は2023年に現在の形（12月第3 full weekend・CW/SSB混在・誰とでも交信可）
+    # に作り直され、公開ログもその年から。それ以前の「9A CW」とは別のコンテスト。
+    # 識別子が英字始まりなのは、データファイル名を判定する正規表現（配布済みの
+    # 古い版を含む）が [a-z_] 始まりを前提にしているため。
+    "dx9a": {
+        "label":      "9A DX",
+        "mode":       "MIXED",   # CW+SSB
+        "start_hour": 14,
+        "hours":      24,
+        "schedule":   "third_full_weekend",
+        "month":      12,
+        "has_rbn":    True,
+        "first_year": 2023,
+    },
 }
 
 # contest_utils.py は ~/heatmap/contest_logs/ に置かれる前提で、自分自身の
@@ -134,6 +148,10 @@ def second_full_weekend(year: int, month: int) -> date:
     days_to_sat = (5 - d.weekday()) % 7
     first_sat = d + timedelta(days=days_to_sat)
     return first_sat + timedelta(7)
+
+def third_full_weekend(year: int, month: int) -> date:
+    """その月の第3 full weekendの土曜日を返す"""
+    return second_full_weekend(year, month) + timedelta(7)
 
 def last_full_weekend(year: int, month: int) -> date:
     """その月の最終 full weekendの土曜日を返す"""
@@ -157,6 +175,8 @@ def get_contest_dates(contest: str, year: int):
     month = cfg["month"]
     if cfg["schedule"] == "second_full_weekend":
         sat = second_full_weekend(year, month)
+    elif cfg["schedule"] == "third_full_weekend":
+        sat = third_full_weekend(year, month)
     else:
         sat = last_full_weekend(year, month)
     start = datetime(sat.year, sat.month, sat.day, cfg["start_hour"], 0)

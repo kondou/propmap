@@ -23,6 +23,7 @@ step1_collect_logs_fast.py  ―  全コンテスト・全年対応 並列ダウ�
   cqwpx_ssb  CQ WPX SSB   (2008-2025)
   waedc_cw   WAE DX CW    (2017-)   ※順位表経由・1局ずつ取得
   waedc_ssb  WAE DX SSB   (2017-)   ※順位表経由・1局ずつ取得
+  dx9a       9A DX        (2023-)
 
 所要時間目安 (workers=6):
   IARU    : 約4,000件 → 約12分
@@ -85,6 +86,7 @@ _STATIC_YEARS = {
     # Open Log が遡れるのは2017年から（順位表自体は2014年からある）
     "waedc_cw":  list(range(2017, 2026)),
     "waedc_ssb": list(range(2017, 2026)),
+    "dx9a":      list(range(2023, 2026)),
 }
 
 def contest_years(contest_key: str) -> list:
@@ -158,6 +160,15 @@ SSN_TABLE = {
                   2015:65,2016:40,2017:25,2018:18,2019:10,2020:10,2021:22,
                   2022:80,2023:140,2024:170,2025:148},
 }
+
+# ---- 9A DX (9adx-contest.com) -------------------------------------------
+# 年ごとのページ public_logs_YYYY.php に各局のログへのリンクが並ぶ。
+# リンク先は public_logs_YYYY/<開催初日>_<コール>.log（コール中の / は - に置換）。
+# 公開ログが無い年のページは 404。https は応答しないので http で取得する。
+def dx9a_list_url(year: int) -> str:
+    return f"http://9adx-contest.com/public_logs_{year}.php"
+
+_DX9A_DATE_PREFIX_RE = re.compile(r"^\d{4}-\d{2}-\d{2}_")
 
 # ---- WAEDC (DARC dxhf2) ----------------------------------------------------
 # WAEDCには公開ログのディレクトリが存在しない。年ごとの順位表から参加局の
@@ -261,6 +272,14 @@ CONTEST_DEFS = {
         "log_type": "waedc",
         "max_workers": 3,
     },
+    # 個人運営規模のサイトなので、WAEDC と同じく並列数を絞る
+    "dx9a": {
+        "years": lambda: contest_years("dx9a"),
+        "get_list_url": lambda y: dx9a_list_url(y),
+        "base_url": "http://9adx-contest.com",
+        "log_type": "dx9a",
+        "max_workers": 3,
+    },
 }
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -290,7 +309,7 @@ class LogListParser(HTMLParser):
                       else self.base_url + "/" + href.lstrip("/")
                 self.urls.append(url)
 
-        elif self.log_type == "cqdir":
+        elif self.log_type in ("cqdir", "dx9a"):
             low = href.lower()
             if any(low.endswith(ext) for ext in (".log",".cbr",".txt")):
                 if href.startswith("http"):
@@ -343,10 +362,14 @@ def expected_path_from_url(url: str, save_dir: Path, log_type: str) -> Path | No
         qs = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
         call = (qs.get("call") or [""])[0].strip().upper()
         return save_dir / f"{safe_filename(call)}.txt" if call else None
-    if log_type != "cqdir":
+    if log_type not in ("cqdir", "dx9a"):
         return None
     stem = url.rstrip("/").rsplit("/", 1)[-1]
     stem = re.sub(r"\.(log|cbr|txt)$", "", stem, flags=re.IGNORECASE)
+    if log_type == "dx9a":
+        # 2025-12-20_9A1AA → 9A1AA（/ を含むコールは - になっているので
+        # CALLSIGN ヘッダ由来の名前と一致せず、再取得されるだけ）
+        stem = _DX9A_DATE_PREFIX_RE.sub("", stem)
     if not stem:
         return None
     return save_dir / f"{safe_filename(stem.upper())}.txt"

@@ -140,6 +140,15 @@ def probe_public_logs(contest: str, year: int) -> int | None:
         n = len(waedc_calls_from_results(html))
         return n if n > 0 else None
 
+    if contest == "dx9a":
+        # 公開ログが無い年のページは 404 になる
+        from step1_collect_logs_fast import dx9a_list_url
+        html = http_get(dx9a_list_url(year))
+        if not html:
+            return None
+        n = len(set(_CQDIR_LINK_RE.findall(html)))
+        return n if n > 0 else None
+
     # cqdir 型 (cqww / cqwpx)
     html = http_get(cqdir_list_url(contest, year))
     if not html:

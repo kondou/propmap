@@ -46,7 +46,7 @@ import fetch_prebuilt as fpb                      # noqa: E402
 from contest_utils import CONTEST_CFG, msg        # noqa: E402
 
 LOG_TAIL_LINES = 80
-DATASET_RE = re.compile(r"^([a-z_]+)_(\d{4})\.json$")
+DATASET_RE = re.compile(r"^([a-z0-9_]+)_(\d{4})\.json$")
 
 # ---- ジョブ状態（単一ジョブ・ロック保護） -----------------------------------
 

@@ -404,6 +404,7 @@ Use **Crawl Timer** to set how long each band is displayed (5s / 10s / 15s).
 | CQ WPX SSB | Last full weekend of March (starts Sat 00Z) | 48h | No |
 | WAE DX CW | Second full weekend of August (starts Sat 00Z) | 48h | Yes |
 | WAE DX SSB | Second full weekend of September (starts Sat 00Z) | 48h | No |
+| 9A DX | Third full weekend of December (starts Sat 14Z) | 24h | Yes |
 
 ### Reading the WAE DX Contest
 
@@ -420,7 +421,7 @@ The RBN heatmap is matched to the same division and shows only paths between Eur
 
 ### About RBN Data
 
-RBN (Reverse Beacon Network) is a network that automatically receives, decodes, and spots CW and digital mode signals. PropMap uses RBN spot data to visualize propagation conditions not captured in contest logs. RBN data is available only for CW contests (IARU, CQ WW CW, CQ WPX CW, WAE DX CW).
+RBN (Reverse Beacon Network) is a network that automatically receives, decodes, and spots CW and digital mode signals. PropMap uses RBN spot data to visualize propagation conditions not captured in contest logs. RBN data is available only for contests that include CW (IARU, CQ WW CW, CQ WPX CW, WAE DX CW, 9A DX).
 
 ### About SSN (Sunspot Number)
 

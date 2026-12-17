@@ -243,6 +243,7 @@ canvas#cv { display:block; cursor:crosshair; }
             <option value="cqwpx_ssb">CQ WPX SSB</option>
             <option value="waedc_cw">WAE DX CW</option>
             <option value="waedc_ssb">WAE DX SSB</option>
+            <option value="dx9a">9A DX</option>
           </select>
           <a id="lnk-update" href="./update.html" target="propmap_update" class="tt"
              data-tip-key="lnk_update"
@@ -348,13 +349,14 @@ const ZOOM_FACTOR=1.15;
 let _spKey='',_spData=[];
 function solarPosition(utcMinutes){
   // IARU=7月中旬(day≒196), CQ WW CW=11月末(day≒330), CQ WW SSB=10月末(day≒304)
-  // WAE CW=8月中旬(day≒222), WAE SSB=9月中旬(day≒255)
+  // WAE CW=8月中旬(day≒222), WAE SSB=9月中旬(day≒255), 9A DX=12月中旬(day≒354)
   const key=document.getElementById('sel-contest').value;
   if(key!==_spKey){
     _spKey=key;
     const day=key==='cqww_cw'?330:key==='cqww_ssb'?304:
               key==='cqwpx_cw'?140:key==='cqwpx_ssb'?70:
-              key==='waedc_cw'?222:key==='waedc_ssb'?255:196;
+              key==='waedc_cw'?222:key==='waedc_ssb'?255:
+              key==='dx9a'?354:196;
     const decl=23.45*Math.sin((360/365*(day-81))*Math.PI/180);
     _spData=Array.from({length:1440},(_,m)=>{
       const l=-(m/60-12)*15;
@@ -529,7 +531,7 @@ const TIPS={
 function t(key){return isJa?TIPS[key][0]:TIPS[key][1];}
 
 // ---- 開催日から年リストを導出 ----------------------------------------------
-// contest_logs/contest_utils.py の second_full_weekend / last_full_weekend /
+// contest_logs/contest_utils.py の second/third/last_full_weekend /
 // available_years と同じ規則。年を固定で書くと、その年までしか扱えないように
 // 見えてしまうため、開催済みの年は常に列挙する（データが無い年は
 // updateYearPanel() がグレーアウトして「データがまだありません」と示す）。
@@ -537,6 +539,9 @@ function secondFullWeekendUTC(year, month){          // month: 1-12
   const first = new Date(Date.UTC(year, month-1, 1));
   const toSat = (6 - first.getUTCDay()) % 7;         // JS: 日=0 … 土=6
   return new Date(Date.UTC(year, month-1, 1 + toSat + 7));
+}
+function thirdFullWeekendUTC(year, month){
+  return new Date(secondFullWeekendUTC(year, month).getTime() + 7*86400000);
 }
 function lastFullWeekendUTC(year, month){
   const lastDay = new Date(Date.UTC(year, month, 0));   // 当月末日
@@ -548,9 +553,9 @@ function lastFullWeekendUTC(year, month){
   return sat;
 }
 function contestStartUTC(cfg, year){
-  const sat = cfg.schedule==='second_full_weekend'
-    ? secondFullWeekendUTC(year, cfg.month)
-    : lastFullWeekendUTC(year, cfg.month);
+  const sat = cfg.schedule==='second_full_weekend' ? secondFullWeekendUTC(year, cfg.month)
+            : cfg.schedule==='third_full_weekend'  ? thirdFullWeekendUTC(year, cfg.month)
+            : lastFullWeekendUTC(year, cfg.month);
   return new Date(sat.getTime() + cfg.startHour*3600000);
 }
 function heldYears(cfg){
@@ -573,6 +578,7 @@ const CONTEST_CFG={
   cqwpx_ssb: {startHour:0,  hours:48, label:'CQ WPX SSB', firstYear:2008, month:3,  schedule:'last_full_weekend'},
   waedc_cw:  {startHour:0,  hours:48, label:'WAE DX CW',  firstYear:2017, month:8,  schedule:'second_full_weekend'},
   waedc_ssb: {startHour:0,  hours:48, label:'WAE DX SSB', firstYear:2017, month:9,  schedule:'second_full_weekend'},
+  dx9a:      {startHour:14, hours:24, label:'9A DX',      firstYear:2023, month:12, schedule:'third_full_weekend'},
 };
 for(const k in CONTEST_CFG) CONTEST_CFG[k].years = heldYears(CONTEST_CFG[k]);
 

@@ -428,6 +428,7 @@ RBNスポットデータをベースにした時刻ごとのアクティブグ�
 | CQ WPX SSB | 3月最終 full weekend（土曜 00Z 開始） | 48時間 | なし |
 | WAE DX CW | 8月第2 full weekend（土曜 00Z 開始） | 48時間 | あり |
 | WAE DX SSB | 9月第2 full weekend（土曜 00Z 開始） | 48時間 | なし |
+| 9A DX | 12月第3 full weekend（土曜 14Z 開始） | 24時間 | あり |
 
 ### WAE DX コンテストを見るときの注意
 
@@ -444,7 +445,7 @@ RBNヒートマップも同じ区分に合わせてあり、ヨーロッパと�
 
 ### RBNデータについて
 
-RBN（Reverse Beacon Network）は、CWやデジタルモードの信号を自動受信・デコードしてスポットするネットワーク。PropMapではRBNスポットデータを用いて、コンテストログに記録されていない伝搬状況も可視化する。RBNデータはCWコンテスト（IARU、CQ WW CW、CQ WPX CW、WAE DX CW）でのみ利用可能
+RBN（Reverse Beacon Network）は、CWやデジタルモードの信号を自動受信・デコードしてスポットするネットワーク。PropMapではRBNスポットデータを用いて、コンテストログに記録されていない伝搬状況も可視化する。RBNデータはCWを含むコンテスト（IARU、CQ WW CW、CQ WPX CW、WAE DX CW、9A DX）でのみ利用可能
 
 ### SSN（太陽黒点数）について
 

@@ -42,7 +42,7 @@ TIMEOUT = 60
 CHUNK = 1 << 16
 
 # {contest}_{year}[ _approx | _rbn | _rbn_approx ].json
-_FILE_RE = re.compile(r"^([a-z_]+?)_(\d{4})(_approx|_rbn|_rbn_approx)?\.json$")
+_FILE_RE = re.compile(r"^([a-z0-9_]+?)_(\d{4})(_approx|_rbn|_rbn_approx)?\.json$")
 
 
 def base_url() -> str:

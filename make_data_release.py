@@ -38,7 +38,7 @@ TAG = "data-latest"
 REPO = "kondou/propmap"
 MANIFEST_URL = f"https://github.com/{REPO}/releases/download/{TAG}/manifest.json"
 
-_FILE_RE = re.compile(r"^[a-z_]+_\d{4}(_approx|_rbn|_rbn_approx)?\.json$")
+_FILE_RE = re.compile(r"^[a-z0-9_]+_\d{4}(_approx|_rbn|_rbn_approx)?\.json$")
 
 # 6GB規模を一度に上げるとGitHub側が散発的に 502 を返す。失敗したら間を置いて
 # 数回やり直す（ここで諦めると manifest 未更新のまま不整合が残る）。
