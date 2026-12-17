@@ -286,6 +286,8 @@ In contest logs up to around 2018, many stations did not declare a grid locator 
 - **est. QSO**: Adds QSO data for stations without a grid locator declaration
 - **est. RBN**: Adds RBN data for spot stations without a grid locator declaration (CW contests only)
 
+For the 9A DX Contest 2023, the public logs contain no grid locators, so that year is shown only when **est. QSO** / **est. RBN** is ON.
+
 Notes:
 
 - Grid locator accuracy is at the entity (country/territory) or call area level as defined in cty.dat, and may differ from the actual operating location
@@ -395,16 +397,16 @@ Use **Crawl Timer** to set how long each band is displayed (5s / 10s / 15s).
 
 ### Supported Contests and Coverage
 
-| Contest | Period | Duration | RBN Data |
-|---|---|---|---|
-| IARU HF | Second full weekend of July (starts Sat 12Z) | 24h | Yes |
-| CQ WW CW | Last full weekend of November (starts Sat 00Z) | 48h | Yes |
-| CQ WW SSB | Last full weekend of October (starts Sat 00Z) | 48h | No |
-| CQ WPX CW | Last full weekend of May (starts Sat 00Z) | 48h | Yes |
-| CQ WPX SSB | Last full weekend of March (starts Sat 00Z) | 48h | No |
-| WAE DX CW | Second full weekend of August (starts Sat 00Z) | 48h | Yes |
-| WAE DX SSB | Second full weekend of September (starts Sat 00Z) | 48h | No |
-| 9A DX | Third full weekend of December (starts Sat 14Z) | 24h | Yes |
+| Contest | Period | Duration | RBN Data | Coverage |
+|---|---|---|---|---|
+| IARU HF | Second full weekend of July (starts Sat 12Z) | 24h | Yes | 2018– |
+| CQ WW CW | Last full weekend of November (starts Sat 00Z) | 48h | Yes | 2005– |
+| CQ WW SSB | Last full weekend of October (starts Sat 00Z) | 48h | No | 2005– |
+| CQ WPX CW | Last full weekend of May (starts Sat 00Z) | 48h | Yes | 2008– |
+| CQ WPX SSB | Last full weekend of March (starts Sat 00Z) | 48h | No | 2008– |
+| WAE DX CW | Second full weekend of August (starts Sat 00Z) | 48h | Yes | 2017– |
+| WAE DX SSB | Second full weekend of September (starts Sat 00Z) | 48h | No | 2017– |
+| 9A DX | Third full weekend of December (starts Sat 14Z) | 24h | Yes | 2023– |
 
 ### Reading the WAE DX Contest
 
