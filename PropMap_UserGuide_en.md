@@ -245,7 +245,7 @@ Manually move the slider to inspect propagation at any time. The grid panels on 
 
 Click **▶ Play** to advance the slider automatically from contest start, animating propagation changes. Click **■ Stop** to pause.
 
-Playback can start from any time. For 48-hour contests, check **+1d** before clicking Play to start from Day 2.
+Playback can start from any time. For 48-hour contests, check **+1d** before clicking Play to start from Day 2. Clicking Play after playback has reached the end starts again from contest start.
 
 ### RT (Real Time)
 

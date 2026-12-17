@@ -2063,6 +2063,9 @@ document.getElementById('btn-play').addEventListener('click',function(){
   const totalStepsPlay=cfg_play.hours===48 ? stepsPerDay*2 : stepsPerDay;
   sld.max=totalStepsPlay-1;
   sld.style.width=(cfg_play.hours===48?'320px':'160px');
+  // 最後の位置から Play したら先頭から再生する（そのままだと開始直後に
+  // 終了判定になり、何も再生されずに止まる）
+  if(+sld.value>=totalStepsPlay-1){ sld.value=0; updateInpHour(0); }
   const msPerStep=30000/stepsPerDay;
   let floatStep=+sld.value;
   let prevIntStep=-1;
